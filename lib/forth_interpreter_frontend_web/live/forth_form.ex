@@ -91,16 +91,11 @@ defmodule ForthInterpreterFrontendWeb.ForthForm do
   def handle_event("save", _params, socket) do
     [[file_name | uploaded_files]] =
       consume_uploaded_entries(socket, :file, fn %{path: path}, entry ->
-        # dest = Path.join([:code.priv_dir(:forth_interpreter_frontend), "static", "uploads", Path.basename(path)])
-        # You will need to create `priv/static/uploads` for `File.cp!/2` to work.
-        # File.cp!(path, dest)
-        # {:ok, ~p"/uploads/#{Path.basename(dest)}"}
         cn = entry.client_name
         line_in_enum = File.read!(path) |> String.split("\n")
         {:ok, [cn | line_in_enum]}
       end)
       answer = ForthInterpreterFrontend.ForthHelper.evaluate_file_helper(uploaded_files,[])
-      # fin = answer |> Enum.map(fn x -> Integer.to_string(x) end)
       fin = ["[", answer |> Enum.join(","), "]"] |> Enum.join("")
 
       data = %ForthInterpreterFrontend.ForthFile{
@@ -123,17 +118,6 @@ defmodule ForthInterpreterFrontendWeb.ForthForm do
 
   @spec mount(any(), any(), map()) :: {:ok, Phoenix.LiveView.Socket.t()}
   def mount(_params, _session, socket) do
-    # socket =
-    #   socket
-    #   |> assign(:uploaded_files, [])
-    #   |> allow_upload(:file,
-    #     accept: :any,
-    #     max_entries: 1,
-    #     max_file_size: 10_000_000,
-    #     auto_upload: true
-    #   )
-    # {:ok, socket}
-
     {:ok,
       socket
       |> assign(:uploaded_files, [])
@@ -179,10 +163,6 @@ defmodule ForthInterpreterFrontendWeb.ForthForm do
         {:noreply, socket}
       {:error, changeset} -> {:error, changeset}
     end
-    # socket =
-    #   socket
-    #   |> assign(:expr_answer, )
-    # {:ok, socket}
   end
 
   def handle_event("validate-upload", _params, socket) do

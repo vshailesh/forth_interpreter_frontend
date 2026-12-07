@@ -16,8 +16,6 @@ defmodule ForthInterpreterFrontendWeb.Router do
 
   scope "/", ForthInterpreterFrontendWeb do
     pipe_through :browser
-
-    # live "/", PageController, :home
     live "/", ForthForm
     live "/history", History
   end
